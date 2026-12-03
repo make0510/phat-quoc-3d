@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createWorld, key, parseKey } from '../shared/world.js';
+import { visitorWorld } from '../shared/areas.js';
+import { SceneBlocks } from '../client/render/scene-blocks.js';
+import type { Publication } from '../shared/publication.js';
+
+test('a completed unpublished project is hidden in Tham Quan until release, then remains frozen after build undo',()=>{
+  const w=createWorld(),scene=new SceneBlocks(w);
+  const project='reading-porch';
+  const blocks=[...w.owners].filter(([,p])=>p===project).map(([k])=>({...parseKey(k),material:w.design.get(k)!}));
+  const release:Publication={project,blocks,publishedAt:'2026-11-30T00:00:00Z'};
+  assert(blocks.length>80);
+  const missing=blocks.filter(b=>w.blueprint.has(key(b.x,b.y,b.z)));
+  assert(missing.length>5);
+  scene.reset(missing);
+  assert.equal(scene.projectProgress(project).built,blocks.length);
+  assert(!scene.isOpen(project));
+  assert(blocks.every(b=>!scene.voxels.has(key(b.x,b.y,b.z))));
+  assert.equal(scene.publish(release).length,blocks.length);
+  assert.deepEqual(scene.voxels,visitorWorld(w,[release]));
+  assert.deepEqual(scene.publish(release),[]);assert(scene.isOpen(project));
+  scene.setArea('build');
+  scene.setBlock(missing[0],true);
+  const {x,y,z,material}=missing[0];
+  assert(!scene.voxels.has(key(x,y,z)));
+  scene.setArea('visit');
+  assert.equal(scene.voxels.get(key(x,y,z)),material);
+  const late=new SceneBlocks(w);late.setArea('build');late.publish(release);late.setArea('visit');
+  assert.deepEqual(late.voxels,scene.voxels);
+});

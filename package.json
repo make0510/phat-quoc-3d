@@ -1,0 +1,48 @@
+{
+  "name": "phat-quoc-3d",
+  "version": "0.4.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "dev:client": "vite --host 127.0.0.1",
+    "dev:server": "tsx watch server/index.ts",
+    "db:local": "tsx scripts/local-db.ts",
+    "build": "tsc --noEmit && vite build && tsc -p tsconfig.server.json && node scripts/copy-migrations.mjs",
+    "app:build": "tsc --noEmit && vite build && tsc -p tsconfig.server.json && node scripts/copy-migrations.mjs && node scripts/build-macos.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/server/server/index.js",
+    "test": "tsx --test tests/*.test.ts",
+    "test:integration": "tsx tests/integration.ts",
+    "test:publication": "tsx tests/publication-integration.ts",
+    "test:migration": "tsx tests/migration.ts",
+    "admin": "tsx scripts/admin.ts",
+    "setup": "node scripts/setup-env.mjs",
+    "security:check": "node scripts/check-public-files.mjs"
+  },
+  "dependencies": {
+    "@colyseus/core": "0.16.24",
+    "@colyseus/schema": "^3.0.0",
+    "@colyseus/ws-transport": "^0.16.0",
+    "colyseus.js": "0.16.19",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.1",
+    "pg": "^8.16.3",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.15.30",
+    "@types/pg": "^8.15.4",
+    "@types/three": "^0.180.0",
+    "embedded-postgres": "17.5.0-beta.15",
+    "tsx": "^4.20.5",
+    "typescript": "~5.9.3",
+    "vite": "^6.3.5"
+  }
+}

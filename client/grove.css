@@ -1,0 +1,36 @@
+#grove-panel{position:absolute;z-index:6;top:151px;left:24px;width:min(248px,calc(100% - 28px));padding:15px 16px;border-radius:14px;background:#fbf8eff2;color:#314738;border:1px solid #fffc;box-shadow:0 4px 22px #26382422}
+#grove-panel header,.grove-tools{display:flex;align-items:center;gap:7px}
+#grove-panel header{justify-content:space-between}
+#grove-panel h2{font:500 17px/1.4 Lora,Georgia,serif;margin:0}
+#grove-panel header span{font-size:11px;color:#566444;white-space:nowrap}
+#grove-panel p{font-size:12px;line-height:1.5;margin:7px 0 10px;color:#4f604d}
+.grove-tools button{background:#365640;color:#fff9e6;padding:7px 10px;min-height:38px;border:0;border-radius:8px;font:inherit;font-size:12px;font-weight:600}
+.grove-tools button:disabled{cursor:default;background:#d6dace;color:#4d5a4a}
+.grove-tools #grove-return{background:#e4e6d7;color:#364c3c}
+#grove-load{margin-left:auto;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reels-mode #grove-panel{top:calc(var(--reels-top) + var(--reels-pause-size) + 6px);left:10px;width:min(242px,calc(100% - 20px))}
+.reels-clean #grove-panel{display:none!important}
+@media(max-width:700px),(max-height:550px){
+ #grove-panel{top:125px;left:10px;width:212px;padding:9px 11px}
+ #grove-panel h2{font-size:15px}
+ #grove-panel p{font-size:11px;margin:5px 0 7px}
+}
+@media(max-height:480px){#grove-panel{top:64px}}
+
+@container (max-width:275px){
+ .reels-mode #grove-panel{padding:6px 8px}
+ .reels-mode #grove-panel header span,.reels-mode #grove-load{font-size:10px}
+ .reels-mode #grove-panel h2{font-size:13px}
+ .reels-mode #grove-panel p{font-size:10px;line-height:1.35;margin:3px 0 5px}
+ .reels-mode .grove-tools{gap:4px}
+ .reels-mode .grove-tools button{min-height:32px;padding:4px 7px;font-size:11px}
+}
+
+@container (max-width:660px){
+ .reels-mode #grove-panel{left:auto;right:var(--reels-right);top:calc(var(--reels-top) + var(--reels-pause-size) + 4px);width:clamp(150px,49cqw,215px);padding:5px 7px}
+ .reels-mode #grove-panel h2,.reels-mode #grove-panel header span{font-size:10px}
+ .reels-mode #grove-panel p{font-size:10px;line-height:1.2;margin:3px 0}
+ .reels-mode #grove-panel .grove-tools{gap:3px;flex-wrap:wrap}
+ .reels-mode .grove-tools button{min-height:26px;font-size:10px;padding:3px 5px}
+ .reels-mode #grove-load{font-size:9px}
+}

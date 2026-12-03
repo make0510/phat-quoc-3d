@@ -1,0 +1,14 @@
+allowBuilds:
+  '@embedded-postgres/darwin-arm64': true
+  '@embedded-postgres/darwin-x64': true
+  '@embedded-postgres/linux-x64': true
+  '@embedded-postgres/linux-arm64': true
+  '@embedded-postgres/windows-x64': true
+  esbuild: true
+  msgpackr-extract: true
+patchedDependencies:
+  '@colyseus/core@0.16.24': patches/@colyseus__core@0.16.24.patch
+
+overrides:
+  "nanoid@2": "3.3.20"
+  "ws@8": "8.23.0"

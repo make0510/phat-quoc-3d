@@ -1,0 +1,13 @@
+import 'dotenv/config';
+import { createServer } from 'vite';
+import { startServer } from '../server/app.js';
+import { localDatabase } from './database.js';
+const db=process.env.DATABASE_URL?null:await localDatabase();
+const port=Number(process.env.PORT??2567);
+const server=await startServer({databaseUrl:process.env.DATABASE_URL??db!.url,port,adminToken:process.env.ADMIN_TOKEN,host:process.env.HOST??'127.0.0.1'});
+const proxyTarget=`http://127.0.0.1:${port}`;
+const vite=await createServer({server:{proxy:{'/api':proxyTarget,'/matchmake':proxyTarget,'^/game(?:/|$)':{target:proxyTarget,ws:true,rewrite:p=>p.replace(/^\/game/,'')}}}});
+await vite.listen();vite.printUrls();
+console.log('Phật Quốc 3D · PostgreSQL bền vững · Ctrl+C để dừng.');
+let closing=false;
+for(const signal of ['SIGINT','SIGTERM','SIGHUP'] as const) process.once(signal,()=>{void (async()=>{if(closing)return;closing=true;try{await server.close();await vite.close();}finally{await db?.stop();}process.exit(0);})().catch(e=>{console.error('Shutdown failed:',e.message);process.exit(1);});});

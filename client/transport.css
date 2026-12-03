@@ -1,0 +1,29 @@
+#touch-sprint{left:calc(var(--thumb-edge) + var(--stick-size)*.52 + env(safe-area-inset-left));bottom:calc(var(--thumb-bottom) + var(--stick-size) + 5px + env(safe-area-inset-bottom));width:48px;height:39px;border-radius:15px}
+#touch-sprint[aria-pressed=true]{background:#657845;border-color:#fff4c9}
+.ride-panel{position:absolute;bottom:32%;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:13px;border:1px solid #f0e8c77d;border-radius:13px;padding:8px 9px 8px 14px;background:#203b32ea;color:#fff9e8;max-width:95%;pointer-events:auto}
+.ride-panel strong,.ride-panel small{display:block}.ride-panel strong{font-size:13px}.ride-panel small{font-size:10px;color:#d8dfc4;margin-top:2px}
+.ride-panel button{white-space:nowrap;min-height:39px;padding:0 12px;border:0;border-radius:9px;background:#e8d7a2;color:#20392e;font-weight:700}
+.riding #crosshair,.riding #target-hint,.riding #auto-build,.riding #touch-sprint,.riding #touch-build,.riding .toolbelt,.riding .project-card,.riding .community,.reels-clean .ride-panel{display:none!important}
+.riding .jump-mark{width:14px;height:14px;border:2px solid #f3e5bf;border-radius:3px}.riding .jump-mark::before,.riding .jump-mark::after{display:none}
+.reels-mode .ride-panel{bottom:32%;max-width:92%;width:max-content;gap:6px;padding:5px 6px 5px 10px}.reels-mode .ride-panel small{font-size:9px}
+.campus-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.campus-links button{margin:0;min-height:84px}
+@media(max-width:480px){.campus-links{grid-template-columns:1fr}.site-toolbar{gap:1px}.site-toolbar button{padding-inline:7px}.ride-panel{bottom:37%}}
+.visiting-campus .project-card,.visiting-campus .community{display:none}
+.riding .assist #auto-description{display:none}
+.riding .place-label,.park-riding .place-label{display:none}
+.riding.reels-mode .ride-panel{top:max(58px,16%);bottom:auto}
+@media(min-width:760px){.riding:not(.reels-mode) .ride-panel{left:20px;bottom:104px;transform:none}}
+
+#ring-instrument,#park-action,#area-gate{position:absolute;z-index:6;left:50%;bottom:29%;transform:translateX(-50%);border:1px solid #eed6a1;border-radius:12px;min-height:42px;padding:0 15px;color:#fff6dc;background:#394e36ed;font-family:inherit;font-weight:600;font-size:13px}
+.reels-clean #ring-instrument,.reels-clean #park-action,.reels-clean #area-gate{display:none!important}
+
+.park-riding #crosshair,.park-riding #target-hint,.park-riding #touch-build,.park-riding #touch-jump,.park-riding #touch-stick,.park-riding #touch-sprint,.park-riding #auto-build,.park-riding .toolbelt{display:none!important}
+.site-toolbar .area-toggle,.library-tabs [data-change-area]{background:#3e5945;color:#fff8e8}
+.site-toolbar .area-toggle:hover,.library-tabs [data-change-area]:hover{background:#2d4535}
+.visit-area .project-card,.visit-area .toolbelt,.visit-area #auto-build,.visit-area #auto-description,.visit-area #crosshair,.visit-area #target-hint,.visit-area #touch-build,.visit-area [data-library=tools],.visit-area #workshop-button{display:none!important}
+.visit-area .assist{background:#f8f6edeb}
+.visit-area #settings-blueprint:disabled{opacity:.4}
+.visit-area .welcome .chapter{margin-bottom:15px}
+.library-tabs{flex-wrap:wrap}
+@media(max-width:650px){.site-toolbar button{padding-inline:7px}.site-toolbar button span{display:none}}
