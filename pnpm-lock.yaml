@@ -22,8 +22,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.76
       '@colyseus/ws-transport':
-        specifier: ^0.16.0
-        version: 0.16.5(@colyseus/core@0.16.24(patch_hash=66a9cd59d0ed53338870c9a261e2f035901f652b2e8ef3c3ee409d7e1947b8fb)(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))
+        specifier: ^0.17.0
+        version: 0.17.13(@colyseus/core@0.16.24(patch_hash=66a9cd59d0ed53338870c9a261e2f035901f652b2e8ef3c3ee409d7e1947b8fb)(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(express@4.22.3)
       colyseus.js:
         specifier: 0.16.19
         version: 0.16.19
@@ -97,10 +97,14 @@ packages:
   '@colyseus/timer@1.0.3':
     resolution: {integrity: sha512-Vy8FGTt2vbmkXn2RzMkCGphcDIdCeYeZx2CADdQM/0EWEBrFM67FTcSJATB2q/lm2vlZfvkBjEDtJHePSePB1A==}
 
-  '@colyseus/ws-transport@0.16.5':
-    resolution: {integrity: sha512-5aOlTzEKPL9wBV9FX6BILHGZcxZU1mXJPiXfSLbKXw0buzOlO9i4iErPUaDOoww20BfdwlCItIrgl/8jIFO0QA==}
+  '@colyseus/ws-transport@0.17.13':
+    resolution: {integrity: sha512-5yjNoXKQLTGVAIu5u/x12DsF29cC7y1EIQL1uOS6vBhqymPioFQz++zgmer0W3M2h2iwZuM5rHdpujG/R4IUfg==}
     peerDependencies:
-      '@colyseus/core': 0.16.x
+      '@colyseus/core': 0.17.x
+      express: ^4.16.0 || ^5.0.0
+    peerDependenciesMeta:
+      express:
+        optional: true
 
   '@dimforge/rapier3d-compat@0.12.0':
     resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
@@ -1289,11 +1293,13 @@ snapshots:
     dependencies:
       '@colyseus/clock': 1.0.1
 
-  '@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.24(patch_hash=66a9cd59d0ed53338870c9a261e2f035901f652b2e8ef3c3ee409d7e1947b8fb)(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))':
+  '@colyseus/ws-transport@0.17.13(@colyseus/core@0.16.24(patch_hash=66a9cd59d0ed53338870c9a261e2f035901f652b2e8ef3c3ee409d7e1947b8fb)(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(express@4.22.3)':
     dependencies:
       '@colyseus/core': 0.16.24(patch_hash=66a9cd59d0ed53338870c9a261e2f035901f652b2e8ef3c3ee409d7e1947b8fb)(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)
       '@types/ws': 8.18.2
       ws: 8.23.0
+    optionalDependencies:
+      express: 4.22.3
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
